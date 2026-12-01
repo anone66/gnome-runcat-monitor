@@ -91,5 +91,11 @@ You need to install project JS dependencies first: `npm i`
 ## macOS version
 Thanks to [Takuto Nakamura](https://github.com/Kyome22/menubar_runcat) for [the macOS version](https://kyome.io/runcat/index.html) and cat images.
 
----
-_Developed by [Sergei Kolesnikov](https://github.com/win0err)_
+## Acknowledgements & License
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
+
+- Based on [gnome-runcat](https://github.com/win0err/gnome-runcat) by Sergei Kolesnikov (win0err).
+- Original concept and cat animation assets credit to Takuto Nakamura (macOS RunCat).
+- 
+
