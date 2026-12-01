@@ -97,5 +97,4 @@ This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
 
 - Based on [gnome-runcat](https://github.com/win0err/gnome-runcat) by Sergei Kolesnikov (win0err).
 - Original concept and cat animation assets credit to Takuto Nakamura (macOS RunCat).
-- 
 
