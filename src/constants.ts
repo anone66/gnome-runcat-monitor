@@ -24,6 +24,14 @@ export const SettingsSchemaKeys = {
 		ENABLED: 'custom-system-monitor-enabled',
 		COMMAND: 'custom-system-monitor-command',
 	},
+	INFO_PANEL_ENABLED: 'info-panel-enabled',
+	INFO_LANGUAGE: 'info-language',
+	INFO_SECTIONS: {
+		CPU: 'info-show-cpu',
+		MEMORY: 'info-show-memory',
+		GPU: 'info-show-gpu',
+		OTHER: 'info-show-other',
+	},
 } as const
 
 export const ReactiveProperties = {

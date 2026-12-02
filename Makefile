@@ -12,8 +12,7 @@ all_sources = $(shell find src -type f)
 typescript_sources = $(shell find src -type f -name '*.ts' -not -name '*.d.ts')
 typescript_compiled = $(typescript_sources:src/%.ts=.build/%.js)
 
-translations_ts_sources = src/indicator.ts src/prefs.ts
-translations_ui_sources = $(wildcard src/resources/ui/*.ui)
+translations_sources = src/indicator.ts src/prefs.ts
 translations = $(wildcard po/*.po)
 
 schema = src/schemas/org.gnome.shell.extensions.runcat.gschema.xml
@@ -43,21 +42,14 @@ dist/$(DIST_ARCHIVE): dist compile po/messages.pot $(translations) $(all_sources
 po/%.po: po/messages.pot
 	touch $@ && msgmerge --update $@ $^
 
-po/messages.pot: $(translations_ts_sources) $(translations_ui_sources)
+po/messages.pot: $(translations_sources)
 	xgettext \
 		--language=JavaScript \
 		--package-name=gnome-runcat-extension \
 		--package-version=$$(jq .version src/metadata.json) \
 		--from-code=UTF-8 \
 		--output=$@ \
-		$(translations_ts_sources)
-	xgettext \
-		--join-existing \
-		--package-name=gnome-runcat-extension \
-		--package-version=$$(jq .version src/metadata.json) \
-		--from-code=UTF-8 \
-		--output=$@ \
-		$(translations_ui_sources)
+		$(translations_sources)
 
 translations: po/messages.pot $(translations)
 

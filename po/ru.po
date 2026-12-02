@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-runcat-extension 20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-27 11:34+0300\n"
+"POT-Creation-Date: 2026-12-02 13:59+0800\n"
 "PO-Revision-Date: 2022-09-30 19:16+0300\n"
 "Last-Translator: Sergei Kolesnikov <sergei@kolesnikov.se>\n"
 "Language-Team: Russian\n"
@@ -18,109 +18,87 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2)\n"
 
-#: src/indicator.ts:206
+#: src/indicator.ts:218
 msgid "Open System Monitor"
 msgstr "Открыть Системный монитор"
 
-#: src/indicator.ts:211
+#: src/indicator.ts:223
 #, javascript-format
 msgid "Execution of “%s” failed"
 msgstr "Не удалось выполнить «%s»"
 
-#: src/indicator.ts:219
+#: src/indicator.ts:231
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/indicator.ts:224
+#: src/indicator.ts:236
 msgid "Failed to open extension settings"
 msgstr "Не удалось открыть настройки расширения"
 
-#: src/prefs.ts:56
-msgid "RunCat Settings"
-msgstr "Настройки RunCat"
+#~ msgid "General"
+#~ msgstr "Общие"
 
-#: src/prefs.ts:159
-msgid "Version"
-msgstr "Версия"
+#~ msgid "Displaying items"
+#~ msgstr "Отображаемые элементы"
 
-#: src/resources/ui/preferences.ui:6 src/resources/ui/preferences.ui:10
-msgid "General"
-msgstr "Общие"
+#~ msgid "Character and percentage"
+#~ msgstr "Персонаж и проценты"
 
-#: src/resources/ui/preferences.ui:14
-msgid "Displaying items"
-msgstr "Отображаемые элементы"
+#~ msgid "Percentage only"
+#~ msgstr "Только проценты"
 
-#: src/resources/ui/preferences.ui:19
-msgid "Character and percentage"
-msgstr "Персонаж и проценты"
+#~ msgid "Character only"
+#~ msgstr "Только персонаж"
 
-#: src/resources/ui/preferences.ui:20
-msgid "Percentage only"
-msgstr "Только проценты"
+#~ msgid "Use a custom system monitor"
+#~ msgstr "Использовать пользовательский системный монитор"
 
-#: src/resources/ui/preferences.ui:21
-msgid "Character only"
-msgstr "Только персонаж"
+#~ msgid "Command"
+#~ msgstr "Команда"
 
-#: src/resources/ui/preferences.ui:31
-msgid "Use a custom system monitor"
-msgstr "Использовать пользовательский системный монитор"
+#~ msgid "Character"
+#~ msgstr "Персонаж"
 
-#: src/resources/ui/preferences.ui:34
-msgid "Command"
-msgstr "Команда"
+#~ msgid "Invert speed"
+#~ msgstr "Инвертировать скорость"
 
-#: src/resources/ui/preferences.ui:46
-msgid "Character"
-msgstr "Персонаж"
+#~ msgid "Idle threshold"
+#~ msgstr "Порог бездействия"
 
-#: src/resources/ui/preferences.ui:50
-msgid "Invert speed"
-msgstr "Инвертировать скорость"
+#~ msgid "Available when speed is not inverted"
+#~ msgstr "Доступен, когда скорость не инвертирована"
 
-#: src/resources/ui/preferences.ui:56
-msgid "Idle threshold"
-msgstr "Порог бездействия"
+#~ msgid "Smooth speed changes"
+#~ msgstr "Плавное изменение скорости"
 
-#: src/resources/ui/preferences.ui:57
-msgid "Available when speed is not inverted"
-msgstr "Доступен, когда скорость не инвертирована"
+#~ msgid "Running speed adapts to CPU load gradually"
+#~ msgstr "Скорость бега постепенно подстраивается под загрузку процессора"
 
-#: src/resources/ui/preferences.ui:73
-msgid "Smooth speed changes"
-msgstr "Плавное изменение скорости"
+#~ msgid "Reset preferences"
+#~ msgstr "Сбросить настройки"
 
-#: src/resources/ui/preferences.ui:74
-msgid "Running speed adapts to CPU load gradually"
-msgstr "Скорость бега постепенно подстраивается под загрузку процессора"
+#~ msgid "Reset RunCat preferences to defaults"
+#~ msgstr "Сбросить настройки RunCat к значениям по умолчанию"
 
-#: src/resources/ui/preferences.ui:82
-msgid "Reset preferences"
-msgstr "Сбросить настройки"
+#~ msgid "Reset"
+#~ msgstr "Сбросить"
 
-#: src/resources/ui/preferences.ui:83
-msgid "Reset RunCat preferences to defaults"
-msgstr "Сбросить настройки RunCat к значениям по умолчанию"
+#~ msgid "The cat tells you the CPU usage by running speed"
+#~ msgstr ""
+#~ "Котик, который показывает загрузку\n"
+#~ " процессора скоростью бега"
 
-#: src/resources/ui/preferences.ui:96
-msgid "Reset"
-msgstr "Сбросить"
+#~ msgid "Visit RunCat's GitHub page"
+#~ msgstr "Посетить страницу RunCat на GitHub"
 
-#: src/resources/ui/preferences.ui:115
-msgid "The cat tells you the CPU usage by running speed"
-msgstr ""
-"Котик, который показывает загрузку\n"
-" процессора скоростью бега"
+#~ msgid "Visit Homepage"
+#~ msgstr "Открыть домашнюю страницу"
 
-#: src/resources/ui/preferences.ui:119
-msgid "Visit RunCat's GitHub page"
-msgstr "Посетить страницу RunCat на GitHub"
+#~ msgid "About RunCat"
+#~ msgstr "О RunCat"
 
-#: src/resources/ui/preferences.ui:129
-msgid "Visit Homepage"
-msgstr "Открыть домашнюю страницу"
+#~ msgid "RunCat Settings"
+#~ msgstr "Настройки RunCat"
 
-#: src/resources/ui/preferences.ui:133
-msgid "About RunCat"
-msgstr "О RunCat"
+#~ msgid "Version"
+#~ msgstr "Версия"

@@ -40,5 +40,35 @@
 			<default>'gnome-system-monitor -r'</default>
 			<summary>Custom system monitor command</summary>
 		</key>
+
+		<key name="info-panel-enabled" type="b">
+			<default>true</default>
+			<summary>Show the hover info panel</summary>
+		</key>
+
+		<key name="info-language" type="s">
+			<default>'auto'</default>
+			<summary>Language of the info panel and preferences (auto, zh, en)</summary>
+		</key>
+
+		<key name="info-show-cpu" type="b">
+			<default>true</default>
+			<summary>Show the CPU section in the info panel</summary>
+		</key>
+
+		<key name="info-show-memory" type="b">
+			<default>true</default>
+			<summary>Show the memory row in the info panel</summary>
+		</key>
+
+		<key name="info-show-gpu" type="b">
+			<default>true</default>
+			<summary>Show the GPU section in the info panel</summary>
+		</key>
+
+		<key name="info-show-other" type="b">
+			<default>true</default>
+			<summary>Show temperatures and fan in the info panel</summary>
+		</key>
 	</schema>
 </schemalist>

@@ -22,6 +22,7 @@ import { getAnimationCycleDurationMs, createAnimationTicker } from './math.js'
 import { formatNumber, getSpritesPack } from './utils.js'
 
 import createCpuGenerator, { MAX_CPU_UTILIZATION } from './dataProviders/cpu.js'
+import SystemPopup from './systemPopup.js'
 
 import type {
 	DisplayingItems,
@@ -31,6 +32,9 @@ import type {
 	GObjectProperties,
 } from './types'
 
+
+const POPUP_SHOW_DELAY_MS = 220
+const POPUP_HIDE_DELAY_MS = 160
 
 // eslint-disable-next-line max-len
 export default class RunCatIndicator extends PanelMenu.Button implements RunCatIndicatorReactiveProperties {
@@ -103,6 +107,12 @@ export default class RunCatIndicator extends PanelMenu.Button implements RunCatI
 	refreshDataTimeoutId!: number
 	displayingItemsHandlerId!: number
 
+	popup: SystemPopup | null = null
+	popupShowTimeoutId: number | null = null
+	popupHideTimeoutId: number | null = null
+	overviewShowingId: number | null = null
+	infoPanelEnabledHandlerId: number | null = null
+
 	constructor(extension: Extension) {
 		super(0.5, 'RunCat', false)
 
@@ -114,6 +124,8 @@ export default class RunCatIndicator extends PanelMenu.Button implements RunCatI
 		this.initSettingsListeners()
 		this.initDataRefreshSource()
 		this.initUi()
+		this.initPopupHover()
+		this.initInfoPanelSettings()
 	}
 
 	get characterState(): CharacterState {
@@ -227,6 +239,168 @@ export default class RunCatIndicator extends PanelMenu.Button implements RunCatI
 				console.error(e)
 			}
 		})
+	}
+
+	initPopupHover() {
+		this.connect('enter-event', () => {
+			this.cancelPopupHide()
+			this.schedulePopupShow()
+		})
+
+		this.connect('leave-event', () => {
+			this.cancelPopupShow()
+			this.schedulePopupHide()
+		})
+
+		this.menu.connect('open-state-changed', (_menu: PopupMenu, isOpen: boolean) => {
+			if (isOpen) {
+				this.hidePopup()
+			}
+		})
+
+		this.overviewShowingId = Main.overview.connect('showing', () => this.hidePopup())
+	}
+
+	initInfoPanelSettings() {
+		this.infoPanelEnabledHandlerId = this.settings.connect(
+			`changed::${SettingsSchemaKeys.INFO_PANEL_ENABLED}`,
+			() => {
+				if (!this.settings.get_boolean(SettingsSchemaKeys.INFO_PANEL_ENABLED)) {
+					this.hidePopup()
+				}
+			},
+		)
+	}
+
+	cancelPopupShow() {
+		if (this.popupShowTimeoutId !== null) {
+			GLib.source_remove(this.popupShowTimeoutId)
+			this.popupShowTimeoutId = null
+		}
+	}
+
+	cancelPopupHide() {
+		if (this.popupHideTimeoutId !== null) {
+			GLib.source_remove(this.popupHideTimeoutId)
+			this.popupHideTimeoutId = null
+		}
+	}
+
+	schedulePopupShow() {
+		if (!this.settings.get_boolean(SettingsSchemaKeys.INFO_PANEL_ENABLED)) {
+			return
+		}
+
+		if (this.popupShowTimeoutId !== null || this.popup?.actor?.visible) {
+			return
+		}
+
+		this.popupShowTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, POPUP_SHOW_DELAY_MS, () => {
+			this.popupShowTimeoutId = null
+			this.showPopup()
+
+			return GLib.SOURCE_REMOVE
+		})
+	}
+
+	schedulePopupHide() {
+		if (this.popupHideTimeoutId !== null) {
+			return
+		}
+
+		this.popupHideTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, POPUP_HIDE_DELAY_MS, () => {
+			this.popupHideTimeoutId = null
+
+			// 指针已经移到面板上时不收起（允许跨过按钮与面板之间的小间隙）
+			if (this.isPointerInsidePopup()) {
+				return GLib.SOURCE_REMOVE
+			}
+
+			this.hidePopup()
+
+			return GLib.SOURCE_REMOVE
+		})
+	}
+
+	isPointerInsidePopup(): boolean {
+		const actor = this.popup?.actor
+
+		if (!actor?.visible) {
+			return false
+		}
+
+		const [pointerX, pointerY] = global.get_pointer()
+		const [actorX, actorY] = actor.get_transformed_position()
+		const [actorWidth, actorHeight] = actor.get_transformed_size()
+
+		return pointerX >= actorX && pointerX < actorX + actorWidth &&
+			pointerY >= actorY && pointerY < actorY + actorHeight
+	}
+
+	ensurePopup(): SystemPopup {
+		if (this.popup === null) {
+			this.popup = new SystemPopup(this.settings)
+
+			const actor = this.popup.actor
+
+			if (actor) {
+				Main.layoutManager.uiGroup.add_child(actor)
+				Main.layoutManager.uiGroup.set_child_above_sibling(actor, null)
+
+				// 指针移入面板时保持展开，移出后再收起
+				actor.connect('enter-event', () => this.cancelPopupHide())
+				actor.connect('leave-event', () => this.schedulePopupHide())
+			}
+		}
+
+		return this.popup
+	}
+
+	showPopup() {
+		if (this.menu.isOpen) {
+			return
+		}
+
+		const popup = this.ensurePopup()
+
+		popup.show()
+
+		const actor = popup.actor
+
+		if (!actor) {
+			return
+		}
+
+		const [, popupWidth] = actor.get_preferred_width(-1)
+		const [, popupHeight] = actor.get_preferred_height(popupWidth)
+		const [buttonX, buttonY] = this.get_transformed_position()
+		const [buttonWidth, buttonHeight] = this.get_transformed_size()
+		const monitor = Main.layoutManager.findMonitorForActor(this)
+
+		if (!monitor) {
+			return
+		}
+
+		const margin = 8
+
+		const x = Math.round(Math.min(
+			Math.max(buttonX + buttonWidth / 2 - popupWidth / 2, monitor.x + margin),
+			monitor.x + monitor.width - popupWidth - margin,
+		))
+
+		// 面板可能在屏幕底部（dash-to-panel），此时弹窗要翻到按钮上方
+		const belowY = Math.round(buttonY + buttonHeight + 6)
+		const aboveY = Math.round(buttonY - popupHeight - 6)
+		const maxY = monitor.y + monitor.height - popupHeight - margin
+		const y = belowY <= maxY ? belowY : Math.max(aboveY, monitor.y + margin)
+
+		actor.set_position(x, y)
+	}
+
+	hidePopup() {
+		this.cancelPopupShow()
+		this.cancelPopupHide()
+		this.popup?.hide()
 	}
 
 	initAnimation() {
@@ -348,6 +522,21 @@ export default class RunCatIndicator extends PanelMenu.Button implements RunCatI
 	destroy() {
 		GLib.source_remove(this.refreshDataTimeoutId)
 		this.settings.disconnect(this.displayingItemsHandlerId)
+
+		if (this.overviewShowingId !== null) {
+			Main.overview.disconnect(this.overviewShowingId)
+			this.overviewShowingId = null
+		}
+
+		if (this.infoPanelEnabledHandlerId !== null) {
+			this.settings.disconnect(this.infoPanelEnabledHandlerId)
+			this.infoPanelEnabledHandlerId = null
+		}
+
+		this.hidePopup()
+		this.popup?.destroy()
+		this.popup = null
+
 		this.stopAnimation()
 
 		super.destroy()
