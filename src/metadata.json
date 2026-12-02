@@ -1,10 +1,10 @@
 {
 	"name": "RunCat",
-	"description": "The cat tells you the CPU usage by running speed",
+	"description": "The cat tells you the CPU usage by running speed. Hover it for per-core usage, frequency, temperatures and GPU status",
 	"uuid": "runcat@kolesnikov.se",
 	"gettext-domain": "runcat@kolesnikov.se",
 	"settings-schema": "org.gnome.shell.extensions.runcat",
 	"shell-version": ["46", "47", "48", "49", "50", "51"],
-	"url": "https://github.com/win0err/gnome-runcat",
-	"version": 37
+	"url": "https://github.com/anone66/gnome-runcat-monitor",
+	"version": 41
 }
