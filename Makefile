@@ -3,7 +3,7 @@
 .PHONY : build clean install uninstall open-prefs spawn-gnome-shell translations compile
 .DEFAULT_GOAL := build
 
-UUID = runcat@kolesnikov.se
+UUID = runcat-monitor@anone66.github.io
 DIST_ARCHIVE = $(UUID).shell-extension.zip
 LOCAL = $(HOME)/.local/share/gnome-shell/extensions
 
@@ -15,7 +15,7 @@ typescript_compiled = $(typescript_sources:src/%.ts=.build/%.js)
 translations_sources = src/indicator.ts src/prefs.ts
 translations = $(wildcard po/*.po)
 
-schema = src/schemas/org.gnome.shell.extensions.runcat.gschema.xml
+schema = src/schemas/org.gnome.shell.extensions.runcat-monitor.gschema.xml
 stylesheet = src/stylesheet.css
 
 build: dist/$(DIST_ARCHIVE)

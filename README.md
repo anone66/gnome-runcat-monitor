@@ -52,22 +52,28 @@ npm i          # one time only
 make install
 ```
 
-Then log out and back in, and enable **RunCat** in the Extensions app.
+Then log out and back in, and enable **RunCat Monitor** in the Extensions app.
 
-### Release ZIP archive
+### Prebuilt ZIP archive
 
-Download `runcat@kolesnikov.se.shell-extension.zip` from the
-[releases page](https://github.com/anone66/gnome-runcat-monitor/releases) and run:
+You can build the ZIP yourself — no release is required:
 
 ```bash
-gnome-extensions install path/to/runcat@kolesnikov.se.shell-extension.zip --force
+git clone https://github.com/anone66/gnome-runcat-monitor.git
+cd gnome-runcat-monitor
+npm i
+make build        # -> dist/runcat-monitor@anone66.github.io.shell-extension.zip
+gnome-extensions install --force dist/runcat-monitor@anone66.github.io.shell-extension.zip
 ```
+
+If a [release](https://github.com/anone66/gnome-runcat-monitor/releases) has been
+published, the same ZIP is attached to it.
 
 ### After installation
 
 1. Restart GNOME Shell: log out and log in again;
-2. Enable the extension: Extensions app → RunCat → On, or
-   `gnome-extensions enable runcat@kolesnikov.se`.
+2. Enable the extension: Extensions app → RunCat Monitor → On, or
+   `gnome-extensions enable runcat-monitor@anone66.github.io`.
 
 > GNOME Shell caches extension modules for the whole session, so after updating the files a
 > logout/login is required for the new code to load.
@@ -88,9 +94,18 @@ Original keys (`idle-threshold`, `invert-speed`, `displaying-items`, `smooth-spe
 
 ```bash
 # example
-gsettings --schemadir ~/.local/share/gnome-shell/extensions/runcat@kolesnikov.se/schemas \
-    set org.gnome.shell.extensions.runcat info-language en
+gsettings --schemadir ~/.local/share/gnome-shell/extensions/runcat-monitor@anone66.github.io/schemas \
+    set org.gnome.shell.extensions.runcat-monitor info-language en
 ```
+
+## GNOME Extensions (extensions.gnome.org)
+
+This fork is **not listed on extensions.gnome.org yet**. It uses its own UUID
+(`runcat-monitor@anone66.github.io`), so it can be published as a separate extension
+without touching the original RunCat page
+([#2986](https://extensions.gnome.org/extension/2986/runcat/)).
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for the release and submission steps.
 
 ## A note on translations
 
@@ -105,7 +120,7 @@ catalogs still cover the remaining gettext strings (the panel menu).
 npm i
 npm test              # eslint + typecheck
 npm run build         # compile TypeScript to .build/
-make build            # package dist/runcat@kolesnikov.se.shell-extension.zip
+make build            # package dist/runcat-monitor@anone66.github.io.shell-extension.zip
 make install          # build + install into ~/.local/share/gnome-shell/extensions
 ```
 
@@ -135,4 +150,5 @@ This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
   （面板和设置界面都会立刻切换）。
 - 兼容顶部面板和底部面板（dash-to-panel）；只会在面板打开时每秒采样一次。
 
+本分支使用独立 UUID（`runcat-monitor@anone66.github.io`），可以和原版 RunCat 并存；
 安装后需要注销并重新登录 GNOME 会话，扩展代码才会重新加载。
