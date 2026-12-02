@@ -1,6 +1,6 @@
 {
 	"name": "RunCat Monitor",
-	"description": "The cat tells you the CPU usage by running speed. Hover it for per-core usage, frequency, temperatures and GPU status",
+	"description": "RunCat Monitor is a fork of RunCat for GNOME Shell: the cat runs according to CPU usage.\n\nHover the cat to open a status panel with per-core CPU usage and frequencies, package, core, GPU, NVMe and Wi-Fi temperatures, fan speed, memory, GPU activity and the CPU power policy. Click any row to copy it to the clipboard, or use \"Copy all\" to copy a full plain-text snapshot. The clipboard is only written when you click, and the panel is sampled once per second only while it is open.\n\nSettings let you hide the panel, choose which sections are shown (CPU, memory, GPU, other devices) and switch the language (follow system, Chinese or English).",
 	"uuid": "runcat-monitor@anone66.github.io",
 	"gettext-domain": "runcat-monitor@anone66.github.io",
 	"settings-schema": "org.gnome.shell.extensions.runcat-monitor",
@@ -13,5 +13,5 @@
 		"51"
 	],
 	"url": "https://github.com/anone66/gnome-runcat-monitor",
-	"version": 1
+	"version": 2
 }

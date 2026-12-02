@@ -34,6 +34,7 @@ dist/$(DIST_ARCHIVE): dist compile po/messages.pot $(translations) $(all_sources
 		--extra-source=./src/metadata.json \
 		--extra-source=./src/resources \
 		--extra-source=./LICENSE \
+		--extra-source=./NOTICE \
 		--podir=./po \
 		--schema=./$(schema) \
 		-o dist/

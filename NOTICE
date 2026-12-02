@@ -1,0 +1,28 @@
+RunCat Monitor — a fork of RunCat for GNOME Shell
+=================================================
+
+Original RunCat
+  Copyright (C) 2020-2026 Sergei Kolesnikov
+  https://github.com/win0err/gnome-runcat
+  Licensed under GPL-3.0-or-later
+
+Cat animation artwork
+  Takuto Nakamura / Kyome22
+  https://github.com/Kyome22/menubar_runcat
+
+RunCat Monitor modifications
+  Copyright (C) 2026 nonoone
+  https://github.com/anone66/gnome-runcat-monitor
+  Licensed under GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
